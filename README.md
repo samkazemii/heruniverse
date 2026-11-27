@@ -1,44 +1,61 @@
-# SamTalk 🎙️
-### Talk. Connect. Be Heard.
+# HER UNIVERSE
 
-A production-oriented Clubhouse-style live audio rooms application created & produced by **Sam Kazemi**.
+یک هدیه‌ی دیجیتال فارسی و راست‌چین برای تولد ملیکا، از طرف سام. این سایت یک روایت آرام از پاکت نامه تا آخرین پیام دارد و بازی اختصاصی **SAM RUNS TO MELIKA** هم درون همان صفحه اجرا می‌شود؛ همه‌چیز با HTML، CSS و JavaScript و بدون بک‌اند یا نصب پکیج ساخته شده است.
 
-## Stack
-- Next.js 15 + TypeScript
-- Supabase Auth + Postgres
-- LiveKit Cloud for realtime audio/WebRTC
-- Tailwind CSS
-- Vercel-ready
+## اجرا
 
-## Features
-- Email/password authentication
-- Email verification flow
-- Public live-room discovery
-- Create / join / leave rooms
-- Host / speaker / listener roles
-- Raise hand workflow
-- Host mute/remove controls
-- Room chat
-- Participant list
-- Responsive mobile/desktop UI
-- Protected server-side LiveKit token generation
-- Row Level Security (RLS) database schema
-- Clean SamTalk branding
+برای پیش‌نمایش ساده، فایل **index.html** را در مرورگر باز کنید. برای اجرای مطمئن موسیقی و شبیه‌سازی محیط GitHub Pages، از ریشه‌ی همین پوشه یک وب‌سرور محلی اجرا کنید:
 
-## Setup
-1. Create a Supabase project.
-2. Create a LiveKit Cloud project.
-3. Copy `.env.example` to `.env.local` and fill in credentials.
-4. Run the SQL in `supabase/schema.sql` inside Supabase SQL Editor.
-5. `npm install`
-6. `npm run dev`
+~~~powershell
+py -m http.server 8000
+~~~
 
-Never expose `LIVEKIT_API_SECRET` or Supabase service-role credentials to the browser.
+سپس در مرورگر به **http://localhost:8000** بروید. موسیقی تولد بعد از اولین تعامل کاربر شروع می‌شود و در رفت‌وآمد میان بخش‌های سایت و بازی از ابتدا پخش نمی‌شود. دکمه‌ی بالای صفحه همیشه برای توقف یا پخش دوباره در دسترس است. اگر فایل موسیقی حذف شود یا قابل پخش نباشد، سایت و بازی بدون آن ادامه پیدا می‌کنند. پیام صوتی جداگانه هنوز آماده نشده و جایگزین امن خودش را نشان می‌دهد.
 
-## Deploy to GitHub + Vercel
-Push this folder to a GitHub repository, import it into Vercel, and add the same environment variables in Vercel Project Settings.
+## ساختار
 
-## Environment
-See `.env.example`.
+~~~text
+HER-UNIVERSE/
+├── index.html
+├── style.css
+├── script.js
+├── game.js
+├── README.md
+└── assets/
+    ├── couple-approved-reference.png
+    ├── sam-runner.png            # عکس واقعی سام
+    ├── melika-finish.png         # عکس واقعی ملیکا
+    ├── music.mp3                 # آهنگ تولد ملیکا
+    ├── voice-message.mp3         # برای افزودن پیام صوتی سام
+    ├── photos/                   # جای عکس‌های تأییدشده‌ی آینده
+    └── decorations/              # جای تزئینات آینده
+~~~
 
-© 2026 SamTalk — Created & Produced by Sam Kazemi.
+تصویر گالری همان تصویر مرجع تأییدشده است. عکس‌های **sam-runner.png** و **melika-finish.png** همان دو تصویر واقعی ارسالی هستند؛ برای بازی از آن‌ها به‌صورت پرتره‌ی قاب‌شده استفاده شده تا چهره‌ها با کاراکترهای تصادفی جایگزین نشوند. هیچ تصویر دیگری از افراد ناشناس یا تصویر تولیدشده اضافه نشده است. برای جایگزین کردن عکس بازی، فایل جدید را با همان نام در **assets/** قرار دهید. تصاویر آینده را فقط پس از تأیید در **assets/photos/** بگذارید.
+
+فایل موسیقی **music.mp3** از قبل در پروژه قرار دارد. برای افزودن پیام صوتی جداگانه، فایل را با نام **voice-message.mp3** در **assets/** بگذارید. اگر فایل صدا در دسترس نباشد، سایت بدون کنترل خراب‌شده یا خطای بازی اجرا می‌شود.
+
+## انتشار روی GitHub Pages
+
+1. در GitHub یک مخزن جدید بسازید.
+2. **محتویات این پوشه** را مستقیماً در ریشه‌ی مخزن قرار دهید؛ پوشه‌ی **HER-UNIVERSE** را به‌عنوان زیرپوشه‌ی اضافی در ریشه نگه ندارید.
+3. تغییرات را روی شاخه‌ی **main** ثبت کنید.
+4. در مخزن، وارد **Settings → Pages** شوید.
+5. در بخش **Build and deployment**، روش **Deploy from a branch** را انتخاب کنید.
+6. شاخه‌ی **main** و پوشه‌ی **/(root)** را انتخاب و ذخیره کنید.
+7. پس از پایان انتشار، نشانی عمومی سایت در همان بخش Pages نشان داده می‌شود.
+
+تمام فایل‌های پروژه با مسیرهای نسبی ارجاع داده شده‌اند تا در GitHub Pages و چه در یک مخزن کاربری و چه در یک مخزن پروژه کار کنند.
+
+## جزئیات
+
+- صفحه‌ی آغازین با پاکت نامه باز می‌شود؛ داستان اصلی تا فشردن دکمه‌ی ورود پنهان است.
+- تاریخ شمارش معکوس: نیمه‌شب ۳۰ نوامبر ۲۰۲۶ به وقت ترکیه (UTC+03:00).
+- گالری فعلاً یک قاب با تصویر تأییدشده دارد؛ با لمس تصویر، نمای بزرگ باز می‌شود.
+- بازی شامل چهار مرحله، پرش، سر خوردن، توقف و ادامه، پنج جان، قلب‌های امتیازی، چند نوع مانع و یک پایان قابل بازی است. در کامپیوتر از Space یا ↑، ↓ و Esc استفاده کنید؛ در موبایل دکمه‌های زیر بوم بازی را لمس کنید.
+- بازی با Canvas و JavaScript اجرا می‌شود. عکس‌های واقعی سام و ملیکا به‌صورت پرتره در بازی دیده می‌شوند؛ صحنه‌ی پایانی سینمایی است و ادعای انیمیشن طبیعیِ چهره یا در آغوش گرفتن ندارد.
+- آهنگ تولد پس از اولین تعامل کاربر پخش می‌شود و شروع بازی آن را قطع یا از ابتدا پخش نمی‌کند.
+- بخش شوخی خصوصی با دکمه‌ی «یک گوشه‌ی مخفی» باز و بسته می‌شود.
+- برای حرکت‌های نرم‌تر، از تنظیم کاهش حرکت دستگاه پیروی می‌شود.
+- فونت Vazirmatn از Google Fonts بارگیری می‌شود؛ در صورت نبود اینترنت، فونت‌های جایگزین سیستم استفاده می‌شوند.
+
